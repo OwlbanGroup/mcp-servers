@@ -1,0 +1,59 @@
+{
+  "version": "1.0.0",
+  "mcpServers": {
+    "tavily": {
+      "command": "npx",
+      "args": ["-y", "tavily-mcp@latest"],
+      "env": {"TAVILY_API_KEY": "${TAVILY_API_KEY}"}
+    },
+    "square": {
+      "command": "npx",
+      "args": ["square-mcp-server", "start"],
+      "env": {"ACCESS_TOKEN": "${ACCESS_TOKEN}", "SANDBOX": "true"},
+      "cwd": "repos/square-mcp-server"
+    },
+    "browserbase": {
+      "command": "pnpm",
+      "args": ["dev"],
+      "cwd": "repos/mcp-server-browserbase",
+      "env": {"BROWSERBASE_API_KEY": "${BROWSERBASE_API_KEY}"}
+    },
+    "asana": {
+      "command": "npm",
+      "args": ["start"],
+      "cwd": "repos/mcp-server-asana",
+      "env": {"ASANA_TOKEN": "${ASANA_TOKEN}"}
+    },
+    "github": {
+      "command": "go",
+      "args": ["run", "./cmd/github-mcp-server"],
+      "cwd": "repos/github-mcp-server",
+      "env": {"GITHUB_TOKEN": "${GITHUB_TOKEN}"}
+    },
+    "cloudflare": {
+      "command": "npx",
+      "args": ["mcp-remote", "https://observability.mcp.cloudflare.com/mcp"]
+    },
+    "agentql": {
+      "command": "pnpm",
+      "args": ["dev"],
+      "cwd": "repos/agentql-mcp"
+    },
+    "elevenlabs": {
+      "command": "uv",
+      "args": ["run", "elevenlabs_mcp"],
+      "cwd": "repos/elevenlabs-mcp",
+      "env": {"ELEVENLABS_API_KEY": "${ELEVENLABS_API_KEY}"}
+    },
+    "reddit": {
+      "command": "uv",
+      "args": ["run", "src"],
+      "cwd": "repos/mcp-reddit"
+    },
+    "assets": {
+      "command": "pnpm",
+      "args": ["dev"],
+      "cwd": "repos/asset-management-js"
+    }
+  }
+}

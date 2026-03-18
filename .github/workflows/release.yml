@@ -1,0 +1,21 @@
+name: Validate & Release
+on: [push, pull_request]
+jobs:
+  validate:
+    runs-on: windows-latest
+    steps:
+    - uses: actions/checkout@v4
+    - uses: actions/setup-node@v4
+      with: { node-version: 20 }
+    - run: npm i -g pnpm
+    - run: .\validate.bat
+    - run: .\setup.bat
+  release:
+    needs: validate
+    runs-on: ubuntu-latest
+    if: github.ref == 'refs/heads/main'
+    steps:
+    - uses: actions/checkout@v4
+    - run: zip -r mcp-servers.zip .
+    - uses: actions/upload-artifact@v4
+      with: { name: release, path: mcp-servers.zip }
